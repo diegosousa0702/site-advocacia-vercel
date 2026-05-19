@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almeida & Costa Advocacia</title>
+  <style>
+    :root {
+      --ink: #18212f;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --paper: #f7f4ee;
+      --white: #ffffff;
+      --gold: #b88a44;
+      --green: #315b4f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: var(--white);
+      padding: 14px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: #e5e9ef;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      background:
+        linear-gradient(rgba(24, 33, 47, 0.78), rgba(24, 33, 47, 0.76)),
+        url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      min-height: 620px;
+      display: grid;
+      align-items: center;
+      padding: 70px 6vw;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: #f0c778;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      margin: 0 0 22px;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      font-size: 1.12rem;
+      color: #eef2f6;
+      margin: 0 0 32px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .button.secondary {
+      border-color: rgba(255, 255, 255, 0.55);
+      color: var(--white);
+    }
+
+    section {
+      padding: 74px 6vw;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-title span {
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin: 8px 0 0;
+      letter-spacing: 0;
+    }
+
+    .about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      background: #fbfcfe;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--green);
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .practice {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      min-height: 210px;
+    }
+
+    .practice h3 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+    }
+
+    .practice p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .why {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .why .section-title span {
+      color: #f0c778;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .why-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      padding-top: 20px;
+    }
+
+    .why-item h3 {
+      margin: 0 0 10px;
+    }
+
+    .why-item p {
+      margin: 0;
+      color: #dce8e3;
+    }
+
+    .contact {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 46px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .contact-list strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      font: inherit;
+      color: var(--ink);
+      background: #fbfcfe;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #cfd6df;
+      padding: 26px 6vw;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        min-height: 560px;
+      }
+
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .practice-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .topbar,
+      footer {
+        align-items: flex-start;
+      }
+
+      .nav {
+        gap: 14px;
+      }
+
+      section {
+        padding: 56px 6vw;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Almeida & Costa Advocacia</a>
+    <nav class="nav" aria-label="Navegacao principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#areas">Areas de atuacao</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Advocacia consultiva e contenciosa</div>
+        <h1>Defesa juridica clara para decisoes importantes.</h1>
+        <p>Atendimento proximo, analise cuidadosa e estrategias personalizadas para pessoas e empresas que precisam de seguranca juridica.</p>
+        <div class="actions">
+          <a class="button primary" href="#contato">Agendar consulta</a>
+          <a class="button secondary" href="#areas">Ver especialidades</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div>
+        <div class="section-title">
+          <span>Sobre o escritorio</span>
+          <h2>Atuacao objetiva, comunicacao simples e compromisso com cada caso.</h2>
+        </div>
+        <p>O Almeida & Costa Advocacia oferece suporte juridico com foco em prevencao de riscos, solucao de conflitos e acompanhamento transparente em todas as etapas.</p>
+        <p>Nosso trabalho combina tecnica, escuta ativa e linguagem acessivel, para que voce entenda os caminhos possiveis antes de tomar qualquer decisao.</p>
+      </div>
+      <div class="stats" aria-label="Indicadores do escritorio">
+        <div class="stat">
+          <strong>12+</strong>
+          anos de experiencia juridica
+        </div>
+        <div class="stat">
+          <strong>500+</strong>
+          atendimentos realizados
+        </div>
+        <div class="stat">
+          <strong>4</strong>
+          areas principais de atuacao
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          atendimento confidencial
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="section-title">
+        <span>Areas de atuacao</span>
+        <h2>Solucoes juridicas para diferentes momentos.</h2>
+      </div>
+      <div class="practice-grid">
+        <article class="practice">
+          <h3>Direito Civil</h3>
+          <p>Contratos, indenizacoes, cobrancas, responsabilidade civil e orientacao para resolucao de conflitos entre particulares.</p>
+        </article>
+        <article class="practice">
+          <h3>Direito Trabalhista</h3>
+          <p>Assessoria para trabalhadores e empresas em acordos, reclamacoes, verbas rescisorias e medidas preventivas.</p>
+        </article>
+        <article class="practice">
+          <h3>Direito de Familia</h3>
+          <p>Divorcio, guarda, pensao alimenticia, inventario e planejamento familiar com cuidado e discricao.</p>
+        </article>
+        <article class="practice">
+          <h3>Direito Empresarial</h3>
+          <p>Consultoria para contratos comerciais, constituicao de empresas, negociacoes e reducao de riscos juridicos.</p>
+        </article>
+        <article class="practice">
+          <h3>Direito do Consumidor</h3>
+          <p>Atuacao em cobrancas indevidas, defeitos em produtos e servicos, negativacao e reparacao de danos.</p>
+        </article>
+        <article class="practice">
+          <h3>Consultoria Preventiva</h3>
+          <p>Analise de documentos, pareceres, notificacoes e suporte antes que o problema se torne uma disputa judicial.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="section-title">
+        <span>Diferenciais</span>
+        <h2>Um atendimento pensado para trazer seguranca, nao confusao.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Clareza em cada etapa</h3>
+          <p>Voce recebe explicacoes objetivas sobre prazos, riscos, custos e proximos passos.</p>
+        </div>
+        <div class="why-item">
+          <h3>Estrategia personalizada</h3>
+          <p>Cada caso e analisado conforme o contexto, os documentos e o objetivo real do cliente.</p>
+        </div>
+        <div class="why-item">
+          <h3>Atendimento reservado</h3>
+          <p>Tratamento discreto, profissional e confidencial desde o primeiro contato.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div>
+        <div class="section-title">
+          <span>Contato</span>
+          <h2>Fale com um advogado.</h2>
+        </div>
+        <div class="contact-list">
+          <p><strong>Telefone</strong>(85) 99999-0000</p>
+          <p><strong>E-mail</strong>contato@almeidaecosta.adv.br</p>
+          <p><strong>Endereco</strong>Av. Santos Dumont, 000 - Fortaleza, CE</p>
+          <p><strong>Horario</strong>Segunda a sexta, das 8h as 18h</p>
+        </div>
+      </div>
+      <form>
+        <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome">
+        <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail">
+        <input type="tel" name="telefone" placeholder="Seu telefone" aria-label="Seu telefone">
+        <textarea name="mensagem" placeholder="Conte brevemente como podemos ajudar" aria-label="Mensagem"></textarea>
+        <a class="button primary" href="mailto:contato@almeidaecosta.adv.br">Enviar mensagem</a>
+        <p class="form-note">Este formulario e demonstrativo. Para receber mensagens de verdade, ele pode ser conectado a um e-mail ou WhatsApp.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Almeida & Costa Advocacia</span>
+    <span>OAB/CE 00000 | Site demonstrativo</span>
+  </footer>
+</body>
+</html>
